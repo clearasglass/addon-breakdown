@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#010409">
+<meta name="robots" content="noindex,nofollow">
+<title>WipeRecovery / Addon Breakdown</title>
+<meta name="description" content="Addon Breakdown · A World of Warcraft addon for reviewing casts and interrupts after a pull.">
+<meta property="og:title" content="WipeRecovery / Addon Breakdown">
+<meta property="og:description" content="Addon Breakdown · World of Warcraft raid replays with casts, interrupts and a sample encounter from Council of Dreams.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151b23'/%3E%3Cpath d='M4 16h6l4-10 4 20 4-10h6' fill='none' stroke='%237dd3fc' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--fg:#f0f6fc;--soft:#9198a1;--line:#3d444d;--inset:#151b23;--blue:#4493f8;--green:#3fb950;--accent:#f78166}
+*{box-sizing:border-box}
+body{min-height:100vh;min-height:100dvh;margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+body:has(dialog[open]){overflow:hidden}
+a,button{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{background:none;border:0;cursor:pointer;padding:0;text-align:left}
+button:hover,a:hover{color:var(--blue);text-decoration:underline}
+:focus-visible{outline:2px solid #58a6ff;outline-offset:3px;border-radius:4px}
+svg{display:block;flex-shrink:0}
+.i{width:16px;height:16px;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;fill:none;display:inline-block;vertical-align:-3px}
+.flex,.btn,.tab,.meta,.row,.stat{display:flex;align-items:center;gap:8px}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.truncate{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.muted,.meta,.row .i,.stat,.tab .i{color:var(--soft)}
+.sm,.row,.tab,.btn,.stat,.meta{font-size:.875rem}
+.link{color:var(--blue)}
+.chip,kbd{border:1px solid var(--line);font-size:.75rem;border-radius:20px;padding:0 7px;line-height:19px;color:var(--soft);font-weight:500}
+kbd{border-radius:4px;padding:0 5px;font-family:inherit}
+header{background:#010409;border-bottom:1px solid var(--line)}
+.brand{height:64px;padding:0 clamp(16px,2.2vw,32px);gap:14px}
+.crumbs{min-width:0;gap:10px}
+.brand .mark{width:32px;height:34px}
+.find{width:min(24vw,320px);border:1px solid var(--line);border-radius:7px;height:32px;padding:0 9px;gap:8px;margin-left:auto}
+.find:hover{background:var(--inset);color:var(--fg);text-decoration:none}
+.tabs{display:flex;align-items:stretch;gap:9px;padding:0 clamp(12px,1.7vw,24px);overflow:auto;scrollbar-width:none}
+.tab{position:relative;white-space:nowrap;padding:8px 10px 13px}
+.tab:hover{color:inherit;text-decoration:none;background:#161b22;border-radius:6px 6px 0 0}
+.tab[aria-current]{font-weight:600}
+.tab[aria-current]:after{content:"";position:absolute;height:2px;background:var(--accent);border-radius:3px;bottom:0;left:0;right:0}
+.count{border-radius:12px;padding:0 7px;background:#656c7633;line-height:20px;font-size:.75rem;font-weight:500}
+main{max-width:1280px;margin:auto;padding:0 32px 48px}
+.repo{padding:20px 0 17px;border-bottom:1px solid var(--line);margin-bottom:24px;gap:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.25rem;font-weight:600}
+h2{font-size:1rem;font-weight:600}
+h3{font-size:1.125rem;font-weight:600}
+.avatar{border-radius:7px;width:30px;height:30px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,24%);gap:32px}
+.toolbar{gap:16px;margin-bottom:16px;min-height:34px}
+.btn,.branch{background:#212830;border:1px solid #3d444d;border-radius:6px;height:34px;padding:0 13px;font-weight:500;font-size:.875rem;white-space:nowrap}
+.btn:hover{background:#2b3139;border-color:#8b949e;color:white;text-decoration:none}
+.play{color:white;background:#238636;border-color:#ffffff21;font-weight:600;box-shadow:0 1px 0 #01040940,inset 0 1px 0 #ffffff0d}
+.play:hover{background:#29903b;border-color:#ffffff36}
+.play .i{fill:currentColor;stroke-width:1}
+.branch{background:var(--inset);padding:0 12px}
+.branch .i,.repo .i{color:var(--soft)}
+.box{border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.row{width:100%;gap:10px;min-height:39px;border-top:1px solid #30363d;padding:8px 16px}
+.row:first-child{border-top:0}
+.titlebar{background:var(--inset);min-height:53px}
+.titlebar .avatar{height:23px;width:23px;border-radius:50%}
+.titlebar .i.check{color:var(--green)}
+.entry:hover{background:#151b23;color:inherit;text-decoration:none}
+.entry:hover .name{text-decoration:underline;color:var(--blue)}
+.entry .folder{color:#69b4ff;fill:currentColor;stroke-width:.5}
+.name{flex:0 1 max(31%,10rem);min-width:0}
+.age{min-width:100px;text-align:right;color:var(--soft)}
+time,.hash{font-size:.8125rem}
+.hash{font: .8125rem ui-monospace,Consolas,monospace}
+.doc{margin-top:16px}
+.doctitle{height:50px;padding:0 16px;border-bottom:1px solid var(--line)}
+.doctitle b{height:100%;border-bottom:2px solid var(--accent);padding:0 5px;font-weight:600}
+.readme{padding:28px 32px 32px}
+.banner{position:relative;isolation:isolate;overflow:hidden;border-radius:6px;padding:22px 24px;background:linear-gradient(103deg,#0b1d34 8%,#162e56 52%,#51629e);color:white}
+.banner svg{position:absolute;z-index:-1;right:0;bottom:0;width:auto;height:100%}
+.banner strong{font-size:2rem;line-height:1.2;letter-spacing:-1px;font-weight:700}
+.banner div{font-size:.875rem;color:#b7dafe;margin-top:5px}
+.readme p{margin:16px 0}
+.readme h3{padding:4px 0 8px;border-bottom:1px solid #30363d}
+.sample{gap:12px;margin-top:16px;flex-wrap:wrap}
+.sample .i{color:#79c0ff}
+.sample .play .i{color:inherit}
+.side{padding:0 0 22px;border-bottom:1px solid #30363d;margin-bottom:20px}
+.side:last-child{border:0}
+.side p{margin:14px 0}
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.topic{background:#121d2f;color:#58a6ff;padding:3px 10px;border-radius:30px;font-size:.75rem;font-weight:500}
+.stat{margin:7px 0}
+.stat b{font-weight:600}
+.release{margin:14px 0;align-items:flex-start}
+.release .i{margin-top:3px;color:var(--green)}
+.latest{color:var(--green);border-color:#238636;padding:1px 7px;margin-left:6px}
+.lang{height:8px;border-radius:6px;background:linear-gradient(90deg,#2965c5 0 93.8%,var(--bg) 93.8% 94.5%,#ec912c 94.5%);margin:15px 0 9px}
+.langs{font-size:.8125rem;gap:16px}
+.dot{width:9px;height:9px;background:#2965c5;border-radius:50%}
+dialog{padding:0;width:min(96vw,960px);max-width:96vw;max-height:96vh;max-height:96dvh;border:1px solid #484f58;background:var(--bg);color:var(--fg);border-radius:12px;box-shadow:0 20px 90px #010409b0;overscroll-behavior:contain}
+dialog::backdrop{background:#010409dc;backdrop-filter:blur(3px)}
+.dialogbar{padding:7px 12px 7px 18px;border-bottom:1px solid var(--line);background:var(--inset)}
+.dialogbar h2{font-size:1rem}
+.close{width:42px;height:42px;justify-content:center;border-radius:6px;flex-shrink:0}
+.close:hover{background:#30363d;color:white}
+#player{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:65vh;max-height:65dvh;object-fit:contain;background:#000}
+.outcome{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 18px;border-top:1px solid var(--line)}
+.joke{border-left:3px solid #a371f7;padding-left:13px;flex:1 1 220px}
+.joke strong{color:#d2a8ff}
+.joke p{margin-top:4px;line-height:1.4;font-size:.9375rem}
+#next{height:40px}
+#trouble{background:var(--inset);padding:10px 18px}
+#trouble a{text-decoration:underline;color:#79c0ff}
+@media(max-width:540px){.outcome{gap:12px;padding:14px}.outcome .btn{justify-content:center;width:100%}.dialogbar{padding:4px 8px 4px 14px}}
+@media(max-height:520px) and (orientation:landscape){#player{max-height:calc(94dvh - 56px)}.dialogbar{padding-block:2px}}
+@media(max-width:960px){
+ main{padding:0 21px 36px}.layout{gap:22px;grid-template-columns:minmax(0,1fr) 225px}
+ .readme{padding:20px}.banner svg{right:-35px}.banner{padding:18px}
+ .branchCount,.hash{display:none}.toolbar{gap:12px}.age{min-width:78px}.row{padding:8px 12px}
+}
+@media(max-width:770px){
+ .layout{display:block}aside{margin-top:24px}.repo{margin-bottom:18px;padding:14px 0}
+ .brand{height:58px;gap:9px;padding:0 16px}.crumbs{gap:7px}.mark{max-width:27px}
+ .find{width:33px;justify-content:center}.find span,.find kbd{display:none}
+ .tabs{gap:0;padding:0 8px}.tab{padding:9px 9px 11px;gap:6px}.branchCount{display:flex}
+ .banner svg{right:0}.readme{padding:18px}main{padding:0 16px 28px}
+}
+@media(max-width:540px){
+ .repo .meta span,.age+.meta,.branchCount,.message,.hash,.titlebar .age,.tab .count{display:none}
+ .name{flex:1}.row{padding:9px 12px}.toolbar{gap:10px;margin-bottom:12px}.brand .crumbs{font-size:.8125rem}
+ .titlebar{gap:7px;min-height:49px}.tab{font-size:.8125rem;padding-inline:8px}
+ .readme{padding:14px}.banner{padding:15px}.banner strong{font-size:clamp(1.125rem,6.25vw,1.625rem);text-shadow:0 1px 4px #0b1d34}
+ .banner svg{right:-54px}.banner div{font-size:.8125rem;max-width:145px}
+ .sample .grow{flex:auto}.sample .btn{justify-content:center;width:100%}
+ .repo{gap:8px}.repo .meta{gap:5px}.repo .meta b{font-size:.8125rem}.toolbar .btn{padding-inline:10px}
+ .branch{padding:0 10px}.stat{margin:10px 0}
+}
+@media(max-width:385px){.toolbar .tags,.repo .meta{display:none}.tab .i{display:none}.banner svg{right:-84px}.titlebar .check{display:none}}
+@media(max-width:360px){
+ .brand .crumbs{display:grid;gap:0;line-height:1.25}.crumbs .muted,.entry .age{display:none}
+ .repo h1{font-size:1.0625rem}.banner svg{right:-104px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <symbol id="mark" viewBox="0 0 32 34"><path fill="currentColor" d="M16 0 31 5v10q0 11-15 19Q1 26 1 15V5Zm0 3L4 7v8q0 9 12 15 12-6 12-15V7Z" fill-rule="evenodd"/><path fill="currentColor" d="m6 10 6 4 4-8 4 8 6-4-3 9-7 7-7-7zm5 5 2 4 3 2 3-2 2-4-5 2z" fill-rule="evenodd"/></symbol>
+ <symbol id="crest" viewBox="0 0 32 32"><rect width="32" height="32" fill="#29427d"/><path fill="#507dc7" d="M0 0h16L0 16Zm32 0H16l16 16Z"/><path fill="#18234d" d="M0 32V17l16 12 16-12v15Z"/><path fill="#fff3af" d="m16 3 3 9 10-4-8 10 2 8-7-5-7 5 2-8L3 8l10 4Z"/><path fill="#ffaf32" d="M16 3v18l7 5-2-8 8-10-10 4Z"/></symbol>
+ <symbol id="search" viewBox="0 0 16 16"><circle cx="6.7" cy="6.7" r="5.3"/><path d="m11 11 3.6 3.6"/></symbol>
+ <symbol id="code" viewBox="0 0 16 16"><path d="m5 3-4.5 5L5 13m6-10 4.5 5-4.5 5"/></symbol>
+ <symbol id="issue" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.7"/><circle cx="8" cy="8" r="1" fill="currentColor"/></symbol>
+ <symbol id="pr" viewBox="0 0 16 16"><circle cx="3" cy="3" r="1.75"/><circle cx="3" cy="13" r="1.75"/><circle cx="13" cy="13" r="1.75"/><path d="M3 5v6m10 0V5q0-2-2-2H8m2-2-2 2 2 2"/></symbol>
+ <symbol id="tag" viewBox="0 0 16 16"><path d="M1 2v5.4l7.6 7.5 6.3-6.3L7.4 1H2q-1 0-1 1Z"/><circle cx="5" cy="5" r=".9"/></symbol>
+ <symbol id="branch" viewBox="0 0 16 16"><circle cx="3.5" cy="3" r="1.8"/><circle cx="3.5" cy="13" r="1.8"/><circle cx="12.5" cy="3" r="1.8"/><path d="M3.5 5v6m9-6c0 6-9 1-9 6"/></symbol>
+ <symbol id="play" viewBox="0 0 16 16"><path d="m3 1.5 11 6.5-11 6.5Z"/></symbol>
+ <symbol id="file" viewBox="0 0 16 16"><path d="M2.5 2A1 1 0 0 1 3.5 1h5l5 5v8a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1Z"/><path d="M8.5 1v5h5"/></symbol>
+ <symbol id="folder" viewBox="0 0 16 16"><path d="M.75 3Q.75 2 2 2h4l2 2h6q1.25 0 1.25 1.25V13Q15.25 14 14 14H2Q.75 14 .75 13Z"/></symbol>
+ <symbol id="book" viewBox="0 0 16 16"><path d="M8 3Q6 1 1 2v11q5-1 7 1 2-2 7-1V2q-5-1-7 1v11"/></symbol>
+ <symbol id="check" viewBox="0 0 16 16"><path d="m2 8 4 4 8-8"/></symbol>
+ <symbol id="history" viewBox="0 0 16 16"><path d="M1.4 6a6.7 6.7 0 1 1 .6 5M1 2v4h4m3-2v4l2.5 1.5"/></symbol>
+ <symbol id="star" viewBox="0 0 16 16"><path d="M8 1 10 6l5 .3-4 3.4 1.4 5-4.4-3-4.4 3L5 9.7 1 6.3 6 6Z"/></symbol>
+ <symbol id="eye" viewBox="0 0 16 16"><path d="M.7 8q7.3-11 14.6 0Q8 19 .7 8Z"/><circle cx="8" cy="8" r="2.3"/></symbol>
+ <symbol id="fork" viewBox="0 0 16 16"><circle cx="3" cy="3" r="1.8"/><circle cx="13" cy="3" r="1.8"/><circle cx="8" cy="13" r="1.8"/><path d="M3 5v1q0 2 2 2h6q2 0 2-2V5m-5 3v3"/></symbol>
+ <symbol id="pulse" viewBox="0 0 16 16"><path d="M.7 8H4l2.5-6L10 14l2-6h3.3"/></symbol>
+ <symbol id="x" viewBox="0 0 16 16"><path d="m3 3 10 10M3 13 13 3"/></symbol>
+</defs>
+</svg>
+<header>
+ <div class="brand flex">
+  <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+  <div class="flex crumbs sm"><span>WipeRecovery</span><span class="muted">/</span><b>Addon Breakdown</b></div>
+  <button class="meta find" id="find" aria-label="Find a file" aria-keyshortcuts="/"><svg class="i"><use href="#search"/></svg><span class="grow">Find a file</span><kbd>/</kbd></button>
+ </div>
+ <nav class="tabs" aria-label="Repository">
+  <a class="tab" href="#source" aria-current="page"><svg class="i"><use href="#code"/></svg>Code</a>
+  <a class="tab" href="#issues"><svg class="i"><use href="#issue"/></svg>Issues <span class="count">2</span></a>
+  <a class="tab" href="#pulls"><svg class="i"><use href="#pr"/></svg>Pull requests <span class="count">1</span></a>
+  <a class="tab" href="#releases"><svg class="i"><use href="#tag"/></svg>Releases</a>
+ </nav>
+</header>
+<main>
+ <div class="repo flex">
+  <svg class="avatar"><use href="#crest"/></svg><h1>Addon Breakdown</h1><span class="chip">Public</span>
+  <div class="grow"></div><div class="meta"><svg class="i"><use href="#fork"/></svg><span>Forks</span><b>4</b></div>
+  <div class="meta"><svg class="i"><use href="#star"/></svg><span>Stars</span><b>38</b></div>
+ </div>
+ <div class="layout">
+ <div>
+  <div class="toolbar flex">
+   <span class="branch flex"><svg class="i"><use href="#branch"/></svg>main</span>
+   <span class="meta branchCount"><svg class="i"><use href="#branch"/></svg>1 Branch</span>
+   <a class="meta tags" href="#releases"><svg class="i"><use href="#tag"/></svg>3 Tags</a>
+   <div class="grow"></div>
+   <button class="btn play" data-replay><svg class="i"><use href="#play"/></svg>Play replay</button>
+  </div>
+  <noscript>Enable JavaScript to play the sample replay.</noscript>
+  <section id="listing" class="box" aria-label="Repository files"></section>
+  <article class="box doc" id="readme">
+   <div class="doctitle flex sm"><b class="flex"><svg class="i muted"><use href="#book"/></svg>README</b></div>
+   <div class="readme">
+    <div class="banner">
+     <svg viewBox="0 0 480 115" aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
+      <defs>
+       <linearGradient id="sky"><stop stop-color="#244072" stop-opacity="0"/><stop offset="1" stop-color="#294577"/></linearGradient>
+       <radialGradient id="glow"><stop stop-color="#8decff" stop-opacity=".6"/><stop offset="1" stop-color="#8decff" stop-opacity="0"/></radialGradient>
+       <path id="pine" d="M0 0 -5 10 -2 9 -9 18 -4 17 -11 28 -2 26 -2 31 2 31 2 26 11 28 4 17 9 18 2 9 5 10Z"/>
+      </defs>
+      <rect width="480" height="115" fill="url(#sky)"/>
+      <circle cx="333" cy="44" r="80" fill="url(#glow)"/><circle cx="333" cy="44" r="27" fill="#c0edfa"/>
+      <path stroke="#d1f4ff" stroke-linecap="round" stroke-width="2" d="M203 25h.1M260 13h.1M276 32h.1M431 18h.1M377 11h.1M226 45h.1M301 8h.1M160 15h.1M465 31h.1"/>
+      <path fill="#6191ba" d="m139 115 65-49 19 5 52-32 29 22 15-5 23 16 34-19 13 3 40-29 51 23v65Z"/>
+      <path fill="#35547e" d="m100 115 74-21 48-34 11 14 34 12 35-21 32 6 14-13 17 5 20-18 22 9 20-5 34 31 19-7v42Z"/>
+      <path fill="#193557" d="m102 115 75-21 40-4 41-21 33 15 9-4 50 6 25-12 38 4 67-33v70Z"/>
+      <path fill="#0a1b33" d="M135 115 242 98l32-6 44 3 37-20 37-6 32 19 56-10v37Z"/>
+      <path fill="#0a1b33" d="M351 79V48h-3l8-17 8 17h-3v12h7V32h-3l9-22 9 22h-3v16h4v-4h5v4h4V38h-2l8-16 8 16h-3v50Z"/>
+      <path stroke="#ffca7b" stroke-width="2" d="M373 37v5m4 9v4m22-12v6m-43 6v5m31 0v4"/>
+      <g fill="#09192f"><use href="#pine" x="234" y="83"/><use href="#pine" x="255" y="75"/><use href="#pine" x="267" y="79"/><use href="#pine" x="293" y="86"/><use href="#pine" x="425" y="66"/><use href="#pine" transform="translate(446 49) scale(1.8)"/><use href="#pine" transform="translate(469 25) scale(2.6)"/></g>
+     </svg>
+     <strong>Addon Breakdown</strong><div>World of Warcraft · Raid replay</div>
+    </div>
+    <p>Review a pull one cast at a time. Addon Breakdown lines up enemy casts with your raid’s interrupts so you can see who kicked first and what slipped through.</p>
+    <h3>Sample encounter</h3>
+    <div class="sample flex"><svg class="i"><use href="#pulse"/></svg><div class="grow"><b>Pull 07 · Council of Dreams</b><div class="muted sm">Heroic · 20 players · Interrupt timeline</div></div><button class="btn play" data-replay><svg class="i"><use href="#play"/></svg>Play replay</button></div>
+   </div>
+  </article>
+ </div>
+ <aside>
+  <section class="side">
+   <h2>About</h2>
+   <p>Cast and interrupt timelines for World of Warcraft raid encounters.</p>
+   <div class="topics"><span class="topic">world-of-warcraft</span><span class="topic">lua</span><span class="topic">wow-addon</span><span class="topic">combat-log</span></div>
+   <a class="stat" href="#readme"><svg class="i"><use href="#book"/></svg>Readme</a>
+   <div class="stat"><svg class="i"><use href="#star"/></svg><b>38</b> stars</div>
+   <div class="stat"><svg class="i"><use href="#eye"/></svg><b>6</b> watching</div>
+   <div class="stat"><svg class="i"><use href="#fork"/></svg><b>4</b> forks</div>
+  </section>
+  <section class="side">
+   <h2 class="flex"><a href="#releases">Releases</a><span class="count">3</span></h2>
+   <a class="release flex sm" href="#releases"><svg class="i"><use href="#tag"/></svg><div><b>v1.4.2</b><span class="chip latest">Latest</span><div class="muted">3 days ago</div></div></a>
+   <a href="#releases" class="link sm">+ 2 releases</a>
+  </section>
+  <section class="side">
+   <h2>Languages</h2><div class="lang"></div>
+   <div class="flex langs"><span class="flex"><span class="dot"></span><b>Lua</b> <span class="muted">94.5%</span></span><span class="flex"><span class="dot" style="background:#ec912c"></span><b>XML</b> <span class="muted">5.5%</span></span></div>
+  </section>
+ </aside>
+ </div>
+</main>
+<dialog aria-labelledby="heading" aria-describedby="reveal" id="viewer">
+ <div class="dialogbar flex between">
+  <h2 id="heading" class="truncate" aria-live="polite"></h2>
+  <button type="button" id="close" aria-label="Close player" class="close flex" autofocus><svg class="i" aria-hidden="true"><use href="#x"/></svg></button>
+ </div>
+ <video id="player" controls playsinline preload="none"></video>
+ <p id="trouble" role="status" hidden>Playback unavailable. <a id="direct">Open the video directly</a></p>
+ <div class="outcome">
+  <div class="joke" id="reveal"><strong>You’ve been Kadorolled.</strong><p>The spying story was made up. It was me in the replay all along.</p></div>
+  <button type="button" id="next" class="btn play"><svg class="i" aria-hidden="true"><use href="#play"/></svg>Play next</button>
+ </div>
+</dialog>
+<script>
+const $ = id => document.getElementById(id);
+const icon = name => '<svg class="i '+name+'" aria-hidden="true"><use href="#'+name+'"/></svg>';
+const files = [
+ ['Core','Group interrupts by cast ID','4 days ago'],
+ ['UI','Keep the timeline aligned on resize','last week'],
+ ['replays','Add sample pull from Council of Dreams','3 days ago'],
+ ['README.md','Document replay controls','3 days ago'],
+ ['AddonBreakdown.lua','Reset the timeline on encounter start','last week'],
+ ['AddonBreakdown.toc','Bump version to 1.4.2','3 days ago']
+];
+function fileRow([name, message='', age='']){
+ const type = name.includes('.') ? 'file' : 'folder';
+ return '<button class="row entry" data-file="'+name+'">'+icon(type)+'<span class="name truncate">'+name+'</span><span class="grow message muted truncate">'+message+'</span><time class="age">'+age+'</time></button>';
+}
+$('listing').innerHTML='<div class="row titlebar"><svg class="avatar"><use href="#crest"/></svg><b>Mosskin</b><span class="truncate">Add replay for pull 07</span>'+icon('check')+'<span class="grow"></span><span class="muted hash">9cb4a12</span><time class="muted age">3 days ago</time></div>'+files.map(fileRow).join('');
+
+const dialog = $('viewer');
+const video = $('player');
+const clips = [
+ { title: 'Super Freak', src: './encounter-2.mp4' },
+ { title: 'Never Gonna Give You Up', src: './encounter-1.mp4' }
+];
+let upcoming = 0;
+
+function playNext(){
+ const clip = clips[upcoming];
+ upcoming = (upcoming + 1) % clips.length;
+ $('heading').textContent = 'Interrupt missed · ' + clip.title;
+ $('next').setAttribute('aria-label', 'Play next — ' + clips[upcoming].title);
+ $('trouble').hidden = true;
+ $('direct').href = clip.src;
+ video.setAttribute('aria-label', clip.title);
+ if (!dialog.open) dialog.showModal();
+ video.src = clip.src;
+ // Start during the original user gesture. Native controls remain available if playback is blocked.
+ video.play().catch(error => {
+  if (error.name === 'NotSupportedError' && dialog.open) $('trouble').hidden = false;
+ });
+}
+video.addEventListener('error', () => {
+ if (dialog.open && video.hasAttribute('src')) $('trouble').hidden = false;
+});
+$('next').addEventListener('click', playNext);
+$('close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', () => {
+ if (dialog.open) return;
+ video.pause();
+ video.removeAttribute('src');
+ video.load();
+});
+function startReplay(event){
+ if (dialog.open || event.composedPath().includes(dialog)) return;
+ event.preventDefault();
+ playNext();
+}
+// Mouse, taps and keyboard activation all generate a click. Leave scrolling alone.
+document.addEventListener('click', startReplay, true);
+document.addEventListener('keydown', event => {
+ if (event.key === '/' && !event.repeat && !event.altKey && !event.ctrlKey && !event.metaKey) startReplay(event);
+});
+</script>
+</body>
+</html>
