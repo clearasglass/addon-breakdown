@@ -96,7 +96,11 @@ h3{font-size:1.125rem;font-weight:600}
 .age{min-width:100px;text-align:right;color:var(--soft)}
 time{font-size:.875rem}
 .hash{font:.75rem ui-monospace,Consolas,monospace}
-.doc{margin-top:16px}
+.doc{margin-top:16px;scroll-margin-top:16px}
+#readmeLink{padding:13px 16px;font-weight:600}
+#readmeLink[hidden]{display:none}
+#readmeLink:hover{background:var(--inset)}
+a[href="#readme"]:focus-visible{outline-offset:-3px}
 .doctitle{height:47px;padding:0 14px 0 8px;gap:16px;border-bottom:1px solid var(--line)}
 .doctitle b{height:100%;border-bottom:2px solid var(--accent);padding:0 8px;font-weight:500}
 .readme{padding:22px 32px 28px;overflow-wrap:anywhere;container-type:inline-size}
@@ -276,7 +280,8 @@ SOFTWARE.
   </div>
   <noscript>Enable JavaScript to open the example.</noscript>
   <section id="listing" class="box" aria-label="Repository files"></section>
-  <article class="box doc" id="readme">
+  <a class="box doc flex sm link" id="readmeLink" href="#readme"><svg class="i" aria-hidden="true"><use href="#book"/></svg>View README.md</a>
+  <article class="box doc" id="readme" aria-labelledby="questions" tabindex="-1" hidden>
    <div class="doctitle flex sm"><b class="flex"><svg class="i muted"><use href="#book"/></svg>README</b><span class="grow"></span><svg class="i muted edit" aria-hidden="true"><use href="#pencil"/></svg><svg class="i muted outline" aria-hidden="true"><use href="#list-unordered"/></svg></div>
    <div class="readme">
     <h2 id="questions">Code breakdown</h2>
@@ -386,12 +391,22 @@ const files = [
 ];
 const reviewDate = '<time class="age" datetime="2026-12-18">Dec 18</time>';
 function fileRow([name, message]){
- return '<button class="row entry" id="'+name+'" data-file="'+name+'">'+icon('file')+'<span class="name truncate">'+name+'</span><span class="grow message muted truncate">'+message+'</span>'+reviewDate+'</button>';
+ const tag = name === 'README.md' ? 'a' : 'button';
+ const href = tag === 'a' ? ' href="#readme"' : '';
+ return '<'+tag+href+' class="row entry" id="'+name+'" data-file="'+name+'">'+icon('file')+'<span class="name truncate">'+name+'</span><span class="grow message muted truncate">'+message+'</span>'+reviewDate+'</'+tag+'>';
 }
 $('listing').innerHTML='<div class="row titlebar"><svg class="avatar"><use href="#crest"/></svg><b>Olympus privacy review</b><span class="muted truncate message">Add offline Lua examples</span>'+icon('ellipsis')+'<span class="grow"></span>'+reviewDate+'<span class="flex commits">'+icon('history')+'History</span></div>'+files.map(fileRow).join('');
 
 const dialog = $('viewer');
 const video = $('player');
+const readme = $('readme');
+const readmeLinks = [...document.querySelectorAll('a[href="#readme"]')];
+function setReadmeExpanded(expanded){
+ readme.hidden = !expanded;
+ $('readmeLink').hidden = expanded;
+ for (const link of readmeLinks) link.setAttribute('aria-expanded', String(expanded));
+}
+setReadmeExpanded(false);
 const clips = [
  { title: 'Super Freak', src: './encounter-2-v2.mp4' },
  { title: 'Never Gonna Give You Up', src: './encounter-1-v3.mp4' }
@@ -428,6 +443,14 @@ function startReplay(event){
  const path = event.composedPath();
  if (dialog.open || path.includes(dialog)) return;
  event.preventDefault();
+ if (event.type === 'click' && readmeLinks.some(link => path.includes(link))) {
+  setReadmeExpanded(true);
+  dialog.addEventListener('close', () => {
+   if (dialog.open) return;
+   readme.focus({preventScroll:true});
+   readme.scrollIntoView({block:'start'});
+  }, {once:true});
+ }
  if (path.includes($('codeBtn'))) video.muted = false;
  playNext();
 }
