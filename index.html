@@ -99,11 +99,33 @@ time{font-size:.875rem}
 .doc{margin-top:16px}
 .doctitle{height:47px;padding:0 14px 0 8px;gap:16px;border-bottom:1px solid var(--line)}
 .doctitle b{height:100%;border-bottom:2px solid var(--accent);padding:0 8px;font-weight:500}
-.readme{padding:32px}
+.readme{padding:22px 32px 28px;overflow-wrap:anywhere;container-type:inline-size}
 .readme h2{font-size:2rem;line-height:1.25;padding-bottom:9px;border-bottom:1px solid #d8dee4}
-.readme p{margin:16px 0}
-.readme h3{padding:4px 0 8px;border-bottom:1px solid var(--line)}
-.sample{gap:12px;margin-top:16px;flex-wrap:wrap}
+.readme h3{margin:24px 0 8px;font-size:1.25rem}
+.readme h2+h3{margin-top:16px}
+.readme p{margin:8px 0 12px}
+.readme code{font: .875em/1.5 ui-monospace,Consolas,monospace}
+.readme p code{background:#818b981f;border-radius:4px;padding:2px 4px}
+.excerpt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,34%);margin:12px 0;background:var(--inset);border:1px solid var(--line);border-radius:6px}
+.excerpt figure{margin:0;min-width:0;padding:12px 16px}
+.excerpt figure+figure{border-left:1px solid var(--line)}
+.excerpt figcaption{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-size:.875rem;font-weight:600}
+.excerpt figcaption span{color:var(--soft);font-size:.75rem;font-weight:400}
+.excerpt pre{margin:8px 0 0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.excerpt pre code{display:block}
+.excerpt .kw{color:#a40e26}
+.excerpt .fn{color:#6639ba}
+.excerpt .num{color:#0550ae}
+@container(max-width:680px){
+ .excerpt{grid-template-columns:minmax(0,1fr)}
+ .excerpt figure+figure{border-left:0;border-top:1px solid var(--line)}
+}
+@container(max-width:420px){
+ .readme h3{font-size:1.125rem}
+ .excerpt figure{padding:10px 12px}
+ .excerpt pre code{font-size:.8125rem}
+}
+.sample{gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
 .sample .i{color:var(--blue)}
 .side{padding:0 0 16px;border-bottom:1px solid var(--line);margin-bottom:20px}
 .side:last-child{border:0}
@@ -150,7 +172,6 @@ dialog::backdrop{background:#010409dc;backdrop-filter:blur(3px)}
  .name{flex:1}.row{padding:9px 12px}.toolbar{gap:10px;margin-bottom:12px}.brand .crumbs{font-size:.8125rem}
  .titlebar{gap:7px;min-height:49px}.tab{font-size:.8125rem;padding-inline:8px}
  .readme{padding:16px}.readme h2{font-size:1.5rem}
- .sample .grow{flex:auto}
  .repo{gap:8px}.toolbar .btn{padding-inline:10px}
  .branch{padding:0 10px}.stat{margin:10px 0}
 }
@@ -258,11 +279,59 @@ SOFTWARE.
   <article class="box doc" id="readme">
    <div class="doctitle flex sm"><b class="flex"><svg class="i muted"><use href="#book"/></svg>README</b><span class="grow"></span><svg class="i muted edit" aria-hidden="true"><use href="#pencil"/></svg><svg class="i muted outline" aria-hidden="true"><use href="#list-unordered"/></svg></div>
    <div class="readme">
-    <h2>Olympus privacy review in Lua</h2>
-    <p>These independent examples use fictional profiles and messages. They contain no Olympus source code and make no findings about the add-on.</p>
-    <h3 id="questions">Review questions</h3>
-    <p>Which settings differ between Lark and Finch? Which handler runs for each sample event? How many messages belong to each channel?</p>
-    <h3>Offline walkthrough</h3>
+    <h2 id="questions">Code breakdown</h2>
+    <h3>How many messages per channel?</h3>
+    <p><code>AddonMessages.lua</code> reads <code>PARTY</code>, <code>GUILD</code> and <code>PARTY</code> from the three fictional messages in <code>SampleData.lua</code>.</p>
+    <div class="excerpt">
+     <figure>
+      <figcaption>AddonMessages.lua <span>Lines 5–8</span></figcaption>
+      <pre data-source="AddonMessages.lua"><code><span class="kw">for</span> _, message <span class="kw">in</span> <span class="fn">ipairs</span>(messages) <span class="kw">do</span>
+    <span class="kw">local</span> channel = message.channel
+    counts[channel] = (counts[channel] <span class="kw">or</span> <span class="num">0</span>) + <span class="num">1</span>
+<span class="kw">end</span></code></pre>
+     </figure>
+     <figure>
+      <figcaption>Output <span>Messages by channel</span></figcaption>
+      <pre data-output><code>GUILD = <span class="num">1</span>
+PARTY = <span class="num">2</span></code></pre>
+     </figure>
+    </div>
+    <p>In <code>countByChannel</code>, <code>or 0</code> starts each new channel at zero. Each message adds one. The last entry raises the party count to two while the guild count stays at one.</p>
+    <h3>Which settings differ between Lark and Finch?</h3>
+    <p>Both profiles use a <code>scale</code> of 100. Lark has hints on and compact mode off. Finch has the opposite settings.</p>
+    <div class="excerpt">
+     <figure>
+      <figcaption>SavedVariables.lua <span>Lines 6–10</span></figcaption>
+      <pre data-source="SavedVariables.lua"><code><span class="kw">for</span> key, value <span class="kw">in</span> <span class="fn">pairs</span>(left) <span class="kw">do</span>
+    <span class="kw">if</span> right[key] ~= value <span class="kw">then</span>
+        keys[#keys + <span class="num">1</span>] = key
+    <span class="kw">end</span>
+<span class="kw">end</span></code></pre>
+     </figure>
+     <figure>
+      <figcaption>Output <span>Lark / Finch</span></figcaption>
+      <pre data-output><code>compact = <span class="num">false</span> / <span class="num">true</span>
+showHints = <span class="num">true</span> / <span class="num">false</span></code></pre>
+     </figure>
+    </div>
+    <p>In <code>differences</code>, <code>~=</code> means “not equal.” The loop skips <code>scale</code> because both values match. A second pass adds any keys unique to Finch. The function sorts the result alphabetically.</p>
+    <h3>What runs first?</h3>
+    <p><code>Review.lua</code> loads the sample and the handler table. It follows the event order in <code>SampleData.lua</code>, looks up each handler, prints the event name and passes the sample to that handler.</p>
+    <div class="excerpt">
+     <figure>
+      <figcaption>EventMap.lua <span>Lines 28–31</span></figcaption>
+      <pre data-source="EventMap.lua"><code><span class="kw">return</span> {
+    PROFILES_READY = <span class="fn">compareProfiles</span>,
+    MESSAGES_READY = <span class="fn">summarizeMessages</span>
+}</code></pre>
+     </figure>
+     <figure>
+      <figcaption>Review.lua <span>Lines 7–8</span></figcaption>
+      <pre data-source="Review.lua"><code><span class="fn">print</span>(event)
+<span class="fn">handle</span>(sample)</code></pre>
+     </figure>
+    </div>
+    <p><code>PROFILES_READY</code> runs the profile comparison first. Then <code>MESSAGES_READY</code> counts the messages and prints the channels in alphabetical order.</p>
     <div class="sample flex"><svg class="i"><use href="#code"/></svg><div class="grow"><button class="link"><b>Review.lua</b></button><div class="muted sm">Run <code>lua Review.lua</code> from the repository folder using Lua 5.1 or later.</div></div></div>
    </div>
   </article>
@@ -270,7 +339,7 @@ SOFTWARE.
  <aside>
   <section class="side">
    <h2 class="flex between">About<svg class="i" aria-hidden="true"><use href="#gear"/></svg></h2>
-   <p>Five Lua files illustrate privacy questions about Olympus, a World of Warcraft add-on. All examples run offline with fictional data.</p>
+   <p>These offline Lua examples explore privacy questions about the Olympus World of Warcraft add-on. They use fictional data, contain no Olympus source code and make no findings about the add-on.</p>
    <div class="topics"><span class="topic">olympus</span><span class="topic">world-of-warcraft</span><span class="topic">privacy</span><span class="topic">lua</span></div>
    <a class="stat" href="#readme"><svg class="i"><use href="#book"/></svg>Readme</a>
    <a class="stat" href="#questions"><svg class="i"><use href="#issue"/></svg>Review questions</a>
