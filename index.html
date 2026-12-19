@@ -130,7 +130,7 @@ dialog::backdrop{background:#010409dc;backdrop-filter:blur(3px)}
 .dialogbar h2{font-size:1rem}
 .close{width:42px;height:42px;justify-content:center;border-radius:6px;flex-shrink:0}
 .close:hover{background:#eaeef2;color:var(--fg)}
-#player{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:65vh;max-height:65dvh;object-fit:contain;background:#000}
+#player{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:65vh;max-height:65dvh;object-fit:contain;background:#000}
 .outcome{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 18px;border-top:1px solid var(--line)}
 .joke{border-left:3px solid #8250df;padding-left:13px;flex:1 1 220px}
 .joke strong{color:#6639ba}
@@ -366,8 +366,8 @@ $('listing').innerHTML='<div class="row titlebar"><svg class="avatar"><use href=
 const dialog = $('viewer');
 const video = $('player');
 const clips = [
- { title: 'Super Freak', src: './encounter-2.mp4' },
- { title: 'Never Gonna Give You Up', src: './encounter-1.mp4' }
+ { title: 'Super Freak', src: './encounter-2-v3.mp4' },
+ { title: 'Never Gonna Give You Up', src: './encounter-1-v3.mp4' }
 ];
 let upcoming = 0;
 
