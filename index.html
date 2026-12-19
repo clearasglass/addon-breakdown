@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#f6f8fa">
 <meta name="robots" content="noindex,nofollow">
 <title>AddonTeardown / Addon Breakdown</title>
-<meta name="description" content="Addon Breakdown · A privacy review of Olympus, a World of Warcraft add-on. What does it save between sessions, and what can it share with other players?">
-<meta property="og:title" content="Addon Breakdown · Olympus privacy review">
-<meta property="og:description" content="What does Olympus save between sessions, and what can it share with other players? Review questions and examples for the World of Warcraft add-on.">
+<meta name="description" content="Addon Breakdown · Explore privacy questions about the Olympus World of Warcraft add-on with five independent Lua files and fictional data.">
+<meta property="og:title" content="Addon Breakdown · Olympus privacy review in Lua">
+<meta property="og:description" content="Compare two fictional profiles, trace sample events to their handlers and count messages by channel in an offline Lua walkthrough.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M2%202.5A2.5%202.5%200%200%201%204.5%200h8.75a.75.75%200%200%201%20.75.75v12.5a.75.75%200%200%201-.75.75h-2.5a.75.75%200%200%201%200-1.5h1.75v-2h-8a1%201%200%200%200-.714%201.7.75.75%200%201%201-1.072%201.05A2.495%202.495%200%200%201%202%2011.5Zm10.5-1h-8a1%201%200%200%200-1%201v6.708A2.486%202.486%200%200%201%204.5%209h8ZM5%2012.25a.25.25%200%200%201%20.25-.25h3.5a.25.25%200%200%201%20.25.25v3.25a.25.25%200%200%201-.4.2l-1.45-1.087a.249.249%200%200%200-.3%200L5.4%2015.7a.25.25%200%200%201-.4-.2Z%22%2F%3E%3C%2Fsvg%3E">
 <style>
@@ -258,19 +258,19 @@ SOFTWARE.
   <article class="box doc" id="readme">
    <div class="doctitle flex sm"><b class="flex"><svg class="i muted"><use href="#book"/></svg>README</b><span class="grow"></span><svg class="i muted edit" aria-hidden="true"><use href="#pencil"/></svg><svg class="i muted outline" aria-hidden="true"><use href="#list-unordered"/></svg></div>
    <div class="readme">
-    <h2>Olympus privacy review</h2>
-    <p>What does Olympus save between sessions, and what can it share with other players?</p>
+    <h2>Olympus privacy review in Lua</h2>
+    <p>These independent examples use fictional profiles and messages. They contain no Olympus source code and make no findings about the add-on.</p>
     <h3 id="questions">Review questions</h3>
-    <p>If you change a setting on one character, does it follow you to another? If you join a group, could anyone else see it? The examples use fictional character names to explore both questions.</p>
-    <h3>Sample walkthrough</h3>
-    <div class="sample flex"><svg class="i"><use href="#file"/></svg><div class="grow"><button class="link"><b>Compare two character profiles</b></button><div class="muted sm">samples/sample-config.lua</div></div></div>
+    <p>Which settings differ between Lark and Finch? Which handler runs for each sample event? How many messages belong to each channel?</p>
+    <h3>Offline walkthrough</h3>
+    <div class="sample flex"><svg class="i"><use href="#code"/></svg><div class="grow"><button class="link"><b>Review.lua</b></button><div class="muted sm">Run <code>lua Review.lua</code> from the repository folder using Lua 5.1 or later.</div></div></div>
    </div>
   </article>
  </div>
  <aside>
   <section class="side">
    <h2 class="flex between">About<svg class="i" aria-hidden="true"><use href="#gear"/></svg></h2>
-   <p>Privacy review notes for Olympus, a World of Warcraft add-on. What stays on your computer, and what could other players see?</p>
+   <p>Five Lua files illustrate privacy questions about Olympus, a World of Warcraft add-on. All examples run offline with fictional data.</p>
    <div class="topics"><span class="topic">olympus</span><span class="topic">world-of-warcraft</span><span class="topic">privacy</span><span class="topic">lua</span></div>
    <a class="stat" href="#readme"><svg class="i"><use href="#book"/></svg>Readme</a>
    <a class="stat" href="#questions"><svg class="i"><use href="#issue"/></svg>Review questions</a>
@@ -280,14 +280,14 @@ SOFTWARE.
   </section>
   <section class="side" id="checklist">
    <h2 class="flex">Review checklist <span class="count">3</span></h2>
-   <a class="stat" href="#manifest-review.md"><svg class="i"><use href="#file"/></svg>Manifest declarations</a>
-   <a class="stat" href="#saved-variables.md"><svg class="i"><use href="#file"/></svg>Saved settings</a>
-   <a class="stat" href="#addon-messages.md"><svg class="i"><use href="#file"/></svg>Messages between players</a>
+   <a class="stat" href="#SavedVariables.lua"><svg class="i"><use href="#code"/></svg>Compare settings</a>
+   <a class="stat" href="#EventMap.lua"><svg class="i"><use href="#code"/></svg>Trace event handlers</a>
+   <a class="stat" href="#AddonMessages.lua"><svg class="i"><use href="#code"/></svg>Count messages by channel</a>
   </section>
   <section class="side" id="examples">
    <h2 class="flex">Examples <span class="count">2</span></h2>
-   <a class="stat" href="#samples"><svg class="i"><use href="#code"/></svg>sample-config.lua</a>
-   <a class="stat" href="#samples"><svg class="i"><use href="#file"/></svg>sample-message.md</a>
+   <a class="stat" href="#Review.lua"><svg class="i"><use href="#code"/></svg>Review.lua</a>
+   <a class="stat" href="#SampleData.lua"><svg class="i"><use href="#code"/></svg>SampleData.lua</a>
   </section>
  </aside>
  </div>
@@ -308,21 +308,18 @@ SOFTWARE.
 const $ = id => document.getElementById(id);
 const icon = name => '<svg class="i '+name+'" aria-hidden="true"><use href="#'+name+'"/></svg>';
 const files = [
- ['docs','Outline the scope of the Olympus review','last week'],
- ['notes','Collect questions about switching characters','4 days ago'],
- ['samples','Add two fictional character profiles','3 days ago'],
- ['README.md','Introduce the Olympus privacy review','3 days ago'],
- ['addon-messages.md','Who could receive a message?','4 days ago'],
- ['event-map.md','Which events could trigger sharing?','last week'],
- ['manifest-review.md','What does the add-on declare at startup?','last week'],
- ['privacy-checklist.md','Which actions need a player’s approval?','4 days ago'],
- ['saved-variables.md','Which settings persist after logout?','3 days ago']
+ ['AddonMessages.lua','Count sample messages by channel'],
+ ['EventMap.lua','Map each sample event to its handler'],
+ ['README.md','Explain the examples and how to run them'],
+ ['Review.lua','Run the offline walkthrough'],
+ ['SampleData.lua','Define two fictional characters and three messages'],
+ ['SavedVariables.lua','Compare settings across character profiles']
 ];
-function fileRow([name, message='', age='']){
- const type = name.includes('.') ? 'file' : 'folder';
- return '<button class="row entry" id="'+name+'" data-file="'+name+'">'+icon(type)+'<span class="name truncate">'+name+'</span><span class="grow message muted truncate">'+message+'</span><time class="age">'+age+'</time></button>';
+const reviewDate = '<time class="age" datetime="2026-12-18">Dec 18</time>';
+function fileRow([name, message]){
+ return '<button class="row entry" id="'+name+'" data-file="'+name+'">'+icon('file')+'<span class="name truncate">'+name+'</span><span class="grow message muted truncate">'+message+'</span>'+reviewDate+'</button>';
 }
-$('listing').innerHTML='<div class="row titlebar"><svg class="avatar"><use href="#crest"/></svg><b>Olympus privacy review</b><span class="muted truncate message">Add sample profiles for two characters</span>'+icon('ellipsis')+'<span class="grow"></span><time class="muted age">3 days ago</time><span class="flex commits">'+icon('history')+'History</span></div>'+files.map(fileRow).join('');
+$('listing').innerHTML='<div class="row titlebar"><svg class="avatar"><use href="#crest"/></svg><b>Olympus privacy review</b><span class="muted truncate message">Add offline Lua examples</span>'+icon('ellipsis')+'<span class="grow"></span>'+reviewDate+'<span class="flex commits">'+icon('history')+'History</span></div>'+files.map(fileRow).join('');
 
 const dialog = $('viewer');
 const video = $('player');
