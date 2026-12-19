@@ -59,7 +59,7 @@ h3{font-size:1.125rem;font-weight:600}
 .btn,.branch{background:var(--inset);border:1px solid var(--line);border-radius:6px;height:34px;padding:0 13px;font-weight:500;font-size:.875rem;white-space:nowrap}
 .btn:hover{background:#eef1f4;border-color:#b7c0c9;color:var(--fg);text-decoration:none}
 .primary{color:white;background:#1f883d;border-color:#1f232826;font-weight:600;box-shadow:0 1px 0 #1f23281a,inset 0 1px 0 #ffffff33}
-.primary:hover,.primary[aria-expanded=true]{background:#1c7b37;border-color:#1f232833;color:white}
+.primary:hover{background:#1c7b37;border-color:#1f232833;color:white}
 #next .i{fill:currentColor;stroke-width:1}
 .toolbar .btn,.branch{height:32px;padding:0 12px}
 .branch{background:var(--inset);gap:10px}
@@ -72,23 +72,6 @@ h3{font-size:1.125rem;font-weight:600}
 .goFile kbd{margin-left:auto;line-height:16px}
 @container(max-width:689px){.toolbar .goFile{display:none}}
 @container(max-width:531px){.toolbar .addFile{display:none}}
-.codeBox{position:relative;flex:none}
-#codeMenu{position:absolute;z-index:5;right:0;top:calc(100% + 5px);width:min(400px,100vw - 32px);max-height:calc(100dvh - 56px);overflow:auto;scroll-margin-block:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #1f232826,0 1px 3px #1f23281a}
-.clone{padding:15px 16px 13px}
-.clone h2{font-size:.875rem}
-.protocols{gap:16px;margin:5px 0 8px}
-.protocols button{font-weight:600;padding:9px 6px;border-bottom:2px solid transparent}
-.protocols button:hover{color:var(--fg);text-decoration:none;background:var(--inset);border-radius:6px 6px 0 0}
-.protocols [aria-selected=true]{border-color:var(--accent)}
-#cloneValue{display:block;user-select:all;overflow-wrap:anywhere;background:var(--inset);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font:12px/1.5 ui-monospace,Consolas,monospace}
-#cloneHint{margin-top:8px;font-size:.8125rem}
-.codeAction{width:100%;padding:11px 16px;border-top:1px solid var(--line)}
-.codeAction .i{color:var(--soft)}
-.codeAction:hover{background:var(--inset);text-decoration:none;color:var(--fg)}
-.codeAction:focus-visible{outline-offset:-3px}
-@media(max-width:360px){
- .clone{padding-inline:12px}.protocols{gap:6px}.protocols button{padding-inline:4px}
-}
 .box{border:1px solid var(--line);border-radius:7px;overflow:hidden}
 .row{width:100%;gap:10px;min-height:41px;border-top:1px solid var(--line);padding:9px 16px}
 .row:first-child{border-top:0}
@@ -182,9 +165,6 @@ dialog::backdrop{background:#010409dc;backdrop-filter:blur(3px)}
  <symbol id="search" viewBox="0 0 16 16"><circle cx="6.7" cy="6.7" r="5.3"/><path d="m11 11 3.6 3.6"/></symbol>
  <symbol id="code" viewBox="0 0 16 16"><path d="m5 3-4.5 5L5 13m6-10 4.5 5-4.5 5"/></symbol>
  <symbol id="caret" viewBox="0 0 10 6"><path d="M.5 1h9L5 5.5Z"/></symbol>
- <symbol id="terminal" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" rx="1.5"/><path d="m4 5 3 3-3 3m5 0h3"/></symbol>
- <symbol id="desktop" viewBox="0 0 16 16"><rect x="1" y="1.5" width="14" height="10" rx="1.5"/><path d="M8 11.5v3m-3 0h6M8 4v5M5.5 6.5 8 9l2.5-2.5"/></symbol>
- <symbol id="zip" viewBox="0 0 16 16"><path d="M5 15H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h7l4 4v9a1 1 0 0 1-1 1h-2M10 1v4h4M6 3h1m0 2h1M6 7h1m0 2h1"/><rect x="6" y="11" width="2.5" height="4" rx=".7"/></symbol>
  <symbol id="issue" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.7"/><circle cx="8" cy="8" r="1" fill="currentColor"/></symbol>
  <symbol id="pr" viewBox="0 0 16 16"><circle cx="3" cy="3" r="1.75"/><circle cx="3" cy="13" r="1.75"/><circle cx="13" cy="13" r="1.75"/><path d="M3 5v6m10 0V5q0-2-2-2H8m2-2-2 2 2 2"/></symbol>
  <symbol id="tag" viewBox="0 0 16 16"><path d="M1 2v5.4l7.6 7.5 6.3-6.3L7.4 1H2q-1 0-1 1Z"/><circle cx="5" cy="5" r=".9"/></symbol>
@@ -234,25 +214,7 @@ dialog::backdrop{background:#010409dc;backdrop-filter:blur(3px)}
    <div class="grow"></div>
    <button class="btn goFile"><svg class="i" aria-hidden="true"><use href="#search"/></svg>Go to file<kbd aria-hidden="true">t</kbd></button>
    <button class="btn addFile">Add file<svg class="caret" aria-hidden="true"><use href="#caret"/></svg></button>
-   <div class="codeBox" id="codeBox">
-    <button class="btn primary" id="codeBtn" aria-expanded="false" aria-controls="codeMenu"><svg class="i" aria-hidden="true"><use href="#code"/></svg>Code<svg class="caret" aria-hidden="true"><use href="#caret"/></svg></button>
-    <div class="sm" id="codeMenu" role="group" aria-label="Repository code" hidden>
-     <section class="clone">
-      <h2 class="flex"><svg class="i" aria-hidden="true"><use href="#terminal"/></svg>Clone</h2>
-      <div class="flex protocols" role="tablist" aria-label="Clone method">
-       <button role="tab" id="https" aria-selected="true" aria-controls="clonePanel">HTTPS</button>
-       <button role="tab" id="ssh" aria-selected="false" aria-controls="clonePanel" tabindex="-1">SSH</button>
-       <button role="tab" id="cli" aria-selected="false" aria-controls="clonePanel" tabindex="-1">GitHub CLI</button>
-      </div>
-      <div id="clonePanel" role="tabpanel" aria-labelledby="https" tabindex="0">
-       <code id="cloneValue"></code>
-       <p class="muted" id="cloneHint"></p>
-      </div>
-     </section>
-     <button class="flex codeAction"><svg class="i" aria-hidden="true"><use href="#desktop"/></svg>Open with GitHub Desktop</button>
-     <button class="flex codeAction"><svg class="i" aria-hidden="true"><use href="#zip"/></svg>Download ZIP</button>
-    </div>
-   </div>
+   <button type="button" class="btn primary" id="codeBtn" aria-controls="viewer" aria-description="Plays the video with sound"><svg class="i" aria-hidden="true"><use href="#code"/></svg>Code<svg class="caret" aria-hidden="true"><use href="#caret"/></svg></button>
   </div>
   <noscript>Enable JavaScript to play the sample replay.</noscript>
   <section id="listing" class="box" aria-label="Repository files"></section>
@@ -366,82 +328,16 @@ dialog.addEventListener('close', () => {
  video.removeAttribute('src');
  video.load();
 });
-const codeBox = $('codeBox');
-const codeBtn = $('codeBtn');
-const codeMenu = $('codeMenu');
-const methods = [...codeMenu.querySelectorAll('[role=tab]')];
-const repo = 'crroan007/addon-breakdown';
-const examples = {
- https: ['https://github.com/'+repo+'.git', 'Use Git with the repository web URL.'],
- ssh: ['git@github.com:'+repo+'.git', 'Use an SSH key to clone this repository.'],
- cli: ['gh repo clone '+repo, 'Clone this repository with GitHub CLI.']
-};
-function selectMethod(tab){
- for (const method of methods){
-  method.setAttribute('aria-selected', String(method === tab));
-  method.tabIndex = method === tab ? 0 : -1;
- }
- $('clonePanel').setAttribute('aria-labelledby',tab.id);
- const [value,hint] = examples[tab.id];
- $('cloneValue').textContent = value;
- $('cloneHint').textContent = hint;
-}
-selectMethod(methods[0]);
-methods.forEach((tab, index) => {
- tab.addEventListener('click', () => selectMethod(tab));
- tab.addEventListener('keydown', event => {
-  const count = methods.length;
-  const next = {ArrowLeft:(index+count-1)%count, ArrowRight:(index+1)%count, Home:0, End:count-1}[event.key];
-  if (next === undefined) return;
-  event.preventDefault();
-  selectMethod(methods[next]);
-  methods[next].focus();
- });
-});
-function setMenu(open){
- codeBtn.setAttribute('aria-expanded',String(open));
- codeMenu.hidden = !open;
- if (open) codeMenu.scrollIntoView({block:'nearest'});
-}
-codeBtn.addEventListener('click', () => setMenu(codeMenu.hidden));
-codeBtn.addEventListener('keydown', event => {
- if (event.key !== 'ArrowDown') return;
- event.preventDefault();
- setMenu(true);
- methods.find(tab => tab.tabIndex === 0).focus();
-});
-codeMenu.querySelectorAll('.codeAction').forEach(action => {
- action.addEventListener('click', () => {
-  setMenu(false);
-  codeBtn.focus({preventScroll:true});
-  playNext();
- });
-});
 function startReplay(event){
  const path = event.composedPath();
- if (dialog.open || path.includes(dialog) || path.includes(codeBox)) return;
+ if (dialog.open || path.includes(dialog)) return;
  event.preventDefault();
- if (!codeMenu.hidden){
-  setMenu(false);
-  return;
- }
+ if (path.includes($('codeBtn'))) video.muted = false;
  playNext();
 }
 // Mouse, taps and keyboard activation all generate a click. Leave scrolling alone.
 document.addEventListener('click', startReplay, true);
 document.addEventListener('keydown', event => {
- if (!codeMenu.hidden){
-  if (event.key === 'Escape'){
-   event.preventDefault();
-   setMenu(false);
-   codeBtn.focus({preventScroll:true});
-  } else if (event.key === 'Tab'){
-   requestAnimationFrame(() => {
-    if (!codeBox.contains(document.activeElement)) setMenu(false);
-   });
-  }
-  return;
- }
  if (dialog.open || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
  if (event.key === 't') document.querySelector('.goFile').focus();
  if (event.key === '/') startReplay(event);
